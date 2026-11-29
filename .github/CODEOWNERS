@@ -12,3 +12,5 @@
 /pnpm-lock.yaml       @Lalit145
 /pnpm-workspace.yaml  @Lalit145
 /SECURITY.md          @Lalit145
+/src/server/          @Lalit145
+/eslint.config.mjs    @Lalit145

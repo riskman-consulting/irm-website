@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import "./globals.css";
+
+import "@/client/styles/globals.css";
+import { siteConfig } from "@/shared/config/site";
 
 // Fonts, header and footer are added once the design snips are provided.
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "IRM Innovations, Inc.",
-    template: "%s | IRM Innovations, Inc.",
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: "IRM Innovations, Inc. — makers of IRM Engage and RiskMan GRC.",
+  description: siteConfig.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

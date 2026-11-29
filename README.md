@@ -11,6 +11,29 @@ Corporate website for **IRM Innovations, Inc.**, presenting its two products: **
 - ESLint, Prettier, Husky, lint-staged, commitlint (Conventional Commits)
 - gitleaks (secret scanning), Dependabot, GitHub Actions CI
 
+## Architecture (client / server)
+
+One Next.js app, with a strict, tool-enforced split between frontend and backend:
+
+```
+src/
+├── app/        # Routing only: pages, layouts, route handlers (thin entry points)
+├── client/     # FRONTEND: components, sections, layout, hooks, styles
+├── server/     # BACKEND: server actions, services (email/CRM), env/secrets, server helpers
+├── shared/     # Safe for both: public config, validation schemas, types, constants
+└── content/    # Page copy and data, separate from UI code
+```
+
+| Rule                                         | Enforced by                                         |
+| -------------------------------------------- | --------------------------------------------------- |
+| `client/` must not import `server/`          | ESLint `no-restricted-imports` (lint fails)         |
+| `shared/` and `content/` import neither side | ESLint `no-restricted-imports` (lint fails)         |
+| `server/` must not import `client/`          | ESLint `no-restricted-imports` (lint fails)         |
+| Server code can never reach the browser      | `import "server-only"`: **the build fails**         |
+| Secrets read in one place only               | `src/server/config/env.ts` (Zod-validated at start) |
+
+Each folder has its own `README.md` with its conventions.
+
 ## Prerequisites
 
 | Tool     | Version                     | Install                                                                      |
