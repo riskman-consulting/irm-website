@@ -9,22 +9,26 @@ const isDev = process.env.NODE_ENV === "development";
  * (nonces force dynamic rendering). `'unsafe-inline'` is needed for the
  * inline bootstrap scripts Next.js emits; every other directive is locked
  * down. The site serves no user-generated content, so the XSS surface is
- * small. When a third-party service is added (analytics, Turnstile, etc.),
- * allow its exact origin here — never a wildcard.
+ * small. When a third-party service is added (analytics, etc.), allow its
+ * exact origin here — never a wildcard.
  */
+
+/** Cloudflare Turnstile (spam check on the demo request form). */
+const TURNSTILE = "https://challenges.cloudflare.com";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${TURNSTILE}`,
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "frame-src 'none'",
+  `frame-src ${TURNSTILE}`,
   "worker-src 'self'",
   "manifest-src 'self'",
   ...(isDev ? [] : ["upgrade-insecure-requests"]),

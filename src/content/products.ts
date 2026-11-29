@@ -2,6 +2,7 @@
  * Product data shared by every page (Home, Products, Contact).
  * Written once here so names, features and modules never drift.
  */
+import { routes } from "@/shared/config/site";
 
 export type ProductKey = "engage" | "riskman";
 
@@ -10,6 +11,8 @@ export type Feature = {
   description: string;
   /** AI features are highlighted in the NexGen coral colour. */
   ai?: boolean;
+  /** Shown in the 8-feature grid on the Home page. */
+  onHome?: boolean;
 };
 
 export type Module = {
@@ -35,23 +38,77 @@ export const engage = {
     "AI Internal Review",
     "Retention",
   ],
+  /** The single list of Engage features. Home shows the ones marked `onHome`. */
   features: [
+    {
+      title: "Client intake",
+      description: "Bring new clients and engagements on board in a consistent way.",
+    },
     {
       title: "Client Management",
       description: "Every client, contact and engagement in one record.",
+      onHome: true,
     },
-    { title: "Engagement Profile", description: "Scope, team, dates and status for each job." },
-    { title: "Client Upload Site", description: "A secure place for clients to send documents." },
-    { title: "Signing Privileges", description: "Control who can sign off, and on what." },
+    {
+      title: "Engagement Profile",
+      description: "Scope, team, dates and status for each engagement.",
+      onHome: true,
+    },
+    {
+      title: "Client Upload Site",
+      description: "A secure place for clients to send documents.",
+      onHome: true,
+    },
+    {
+      title: "Signing Privileges",
+      description: "Control who can sign off, and on what.",
+      onHome: true,
+    },
     {
       title: "AI Internal Review",
-      description: "An AI second look before work goes out the door.",
+      description: "An AI-assisted second look before work goes out.",
       ai: true,
+      onHome: true,
     },
-    { title: "Library", description: "Templates and firm documents, kept in one place." },
-    { title: "Lockdown", description: "Lock finished engagements to protect the record." },
-    { title: "Retention", description: "Track retention periods for archived work." },
+    {
+      title: "Library",
+      description: "Templates and firm documents, kept in one place.",
+      onHome: true,
+    },
+    {
+      title: "Lockdown",
+      description: "Lock finished engagements to protect the record.",
+      onHome: true,
+    },
+    {
+      title: "Retention",
+      description: "Track retention periods for archived work.",
+      onHome: true,
+    },
+    {
+      title: "Deadline tracking",
+      description: "Filing and delivery dates, visible to the whole team.",
+    },
   ] satisfies Feature[],
+  plans: {
+    simple: {
+      name: "Engage SIMPLE",
+      status: "Available now",
+      includes: [
+        "Client management and engagement profiles",
+        "Secure client upload site",
+        "Signing privileges, lockdown and retention",
+        "Firm library and AI internal review",
+      ],
+      cta: { label: "Book a demo", href: routes.contactEngage },
+    },
+    nexgen: {
+      name: "Engage NexGen.AI",
+      status: "Coming June 2027",
+      description: "The next generation of IRM Engage, arriving June 2027.",
+      cta: { label: "Get notified at launch", href: routes.notifyNexgen },
+    },
+  },
 } as const;
 
 export const riskman = {
@@ -62,6 +119,7 @@ export const riskman = {
   headline: "Risks, internal controls and obligations in one place.",
   summary: "Eight connected modules for governance, risk and compliance at enterprise scale.",
   highlights: ["ERM", "Global SOX", "Internal Audit", "Control Testing", "GIAS"],
+  builtFor: ["Multinational companies", "SOX issuers", "CPA firms performing integrated audits"],
   modules: [
     {
       title: "ERM",
@@ -110,6 +168,34 @@ export const riskman = {
 export const nexgen = {
   name: "IRM Engage NexGen.AI",
   launch: "June 2027",
-  // TODO(content): replace with the real one-line description.
-  summary: "The next generation of IRM Engage. [One-line description of what NexGen.AI adds.]",
 } as const;
+
+/** Side-by-side comparison (Products page). */
+export const comparison: { label: string; engage: string; riskman: string }[] = [
+  {
+    label: "Best for",
+    engage: "CPA firms — audit, tax and advisory",
+    riskman: "Multinationals, SOX issuers, CPA firms doing integrated audits",
+  },
+  {
+    label: "Complexity",
+    engage: "Focused engagement workflow",
+    riskman: "Enterprise-wide, multi-entity GRC",
+  },
+  {
+    label: "Covers",
+    engage: "Client intake to deadline tracking",
+    riskman: "Risks, internal controls and obligations",
+  },
+  {
+    label: "Structure",
+    engage: `${engage.features.length} core features`,
+    riskman: `${riskman.modules.length} connected modules`,
+  },
+  {
+    label: "AI",
+    engage: `AI Internal Review · NexGen.AI in ${nexgen.launch}`,
+    riskman: "AI Capability module",
+  },
+  { label: "Pricing", engage: "Talk to us", riskman: "Custom — talk to us" },
+];

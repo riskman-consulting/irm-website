@@ -12,10 +12,9 @@ export const routes = {
   compare: "/products#compare",
   about: "/about",
   contact: "/contact",
+  contactEngage: "/contact?product=engage",
   contactRiskman: "/contact?product=riskman",
   notifyNexgen: "/contact?notify=nexgen",
-  privacy: "/privacy",
-  terms: "/terms",
 } as const;
 
 export const mainNav = [
@@ -32,12 +31,13 @@ export const siteConfig = {
   description:
     "Affordable workflow and compliance software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Cloudflare Turnstile public site key. Empty = no spam-check widget (local dev). */
+  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
   /** Year baked into the static HTML; browsers then show the live year. */
   copyrightYear: 2026,
 
-  // TODO(content): replace placeholders with real contact details.
+  // TODO(content): replace placeholders with real contact details (requested from the functional team).
   contact: {
-    email: "hello@yourdomain.com",
     supportEmail: "support@yourdomain.com",
     phone: "+1 (000) 000-0000",
     address: { street: "[Street address]", cityStateZip: "[City, State ZIP]" },

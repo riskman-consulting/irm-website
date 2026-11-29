@@ -7,7 +7,8 @@
  */
 @theme {
   /* Fonts (loaded and self-hosted via next/font in src/app/layout.tsx) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Brand navy: headings, primary buttons, dark panels */
@@ -50,6 +51,12 @@
   --color-nexgen-500: #ea580c;
   --color-nexgen-600: #c2410c;
 
+  /* Form errors */
+  --color-danger-50: #fef2f2;
+  --color-danger-200: #f6caca;
+  --color-danger-600: #c62828;
+  --color-danger-700: #a61b1b;
+
   /* Logo accent */
   --color-brand-yellow: #f2b705;
 
@@ -65,9 +72,6 @@
 
   body {
     @apply bg-white font-sans text-ink antialiased;
-    font-feature-settings:
-      "cv11" 1,
-      "ss01" 1;
   }
 
   /* Anchor targets land below the sticky header. */
@@ -87,28 +91,232 @@
   }
 }
 
-/*
- * Scroll reveal: a gentle fade-up as sections enter the screen.
- * Pure CSS (scroll-driven animations). Browsers without support, and anyone
- * who prefers reduced motion, simply see the content with no animation.
- */
-@keyframes reveal {
+/* ==================================================================
+ * MOTION SYSTEM
+ * - Subtle, plays once, only opacity/transform (no layout shift).
+ * - `--d` on an element sets its delay (see src/client/lib/motion.ts).
+ * - Reduced motion: everything is switched off at the bottom of this file.
+ * ================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- 1. Page-load animations (top of each page; pure CSS, no JS needed) ---- */
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
-  to {
-    opacity: 1;
-    transform: none;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+/* Contact step numbers fill with colour after they appear. */
+@keyframes fill-step {
+  from {
+    background-color: #fff;
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
+.anim-rise {
+  animation: rise 800ms var(--ease-out) var(--d, 0ms) both;
+}
+.anim-fade {
+  animation: fade-in 900ms ease-out var(--d, 0ms) both;
+}
+.anim-pop {
+  animation: pop 600ms var(--ease-out) var(--d, 0ms) both;
+}
+.anim-from-right {
+  animation: from-right 900ms var(--ease-out) var(--d, 0ms) both;
+}
+.anim-slide-down {
+  animation: slide-down 250ms ease-out both;
+}
+.anim-fill-step {
+  animation: fill-step 500ms ease-out calc(var(--d, 0ms) + 350ms) both;
+}
+.anim-draw path {
+  stroke-dasharray: 24;
+  animation: draw 600ms var(--ease-out) var(--d, 250ms) both;
+}
+
+/* ---- 2. Reveal on scroll ----
+ * Elements marked `data-reveal` are hidden ONLY when <html data-anim> is set by
+ * the inline script in src/app/layout.tsx. RevealObserver adds `data-shown`
+ * as each element scrolls into view. No JS (or JS failure) = everything visible.
+ */
+html[data-anim] [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out) var(--d, 0ms),
+    transform 700ms var(--ease-out) var(--d, 0ms);
+}
+html[data-anim] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+html[data-anim] [data-reveal="up"]:not([data-shown]) {
+  transform: translateY(26px);
+}
+html[data-anim] [data-reveal="scale"]:not([data-shown]) {
+  transform: translateY(18px) scale(0.97);
+}
+html[data-anim] [data-reveal="pop"]:not([data-shown]) {
+  transform: scale(0.4);
+}
+
+/* Lines that draw themselves (timeline, "What's inside" item rules). */
+html[data-anim] [data-reveal="draw-x"],
+html[data-anim] [data-reveal="draw-y"] {
+  opacity: 1;
+  transition: transform 1100ms var(--ease-out) var(--d, 0ms);
+}
+[data-reveal="draw-x"] {
+  transform-origin: left center;
+}
+[data-reveal="draw-y"] {
+  transform-origin: center top;
+}
+html[data-anim] [data-reveal="draw-x"]:not([data-shown]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+html[data-anim] [data-reveal="draw-y"]:not([data-shown]) {
+  opacity: 1;
+  transform: scaleY(0);
+}
+
+/* Tick marks that draw in once their row is revealed. */
+.tick path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 500ms var(--ease-out) calc(var(--d, 0ms) + 300ms);
+}
+html[data-anim] [data-reveal]:not([data-shown]) .tick path {
+  stroke-dashoffset: 24;
+}
+
+/* One soft light sweep across a dark card when it appears (AI Capability). */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.16) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+}
+html[data-anim] [data-shown] .sheen::after,
+html[data-anim] .sheen[data-shown]::after {
+  animation: sheen 1400ms ease-out calc(var(--d, 0ms) + 500ms) both;
+}
+@keyframes sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Gentle pulse ring ("Now" on the timeline). */
+.pulse-ring {
+  animation: pulse-ring 2400ms ease-out infinite;
+}
+@keyframes pulse-ring {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---- 3. Page-to-page transitions (React <ViewTransition>, see PageTransition.tsx) ---- */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-exit) {
+  animation: 180ms ease-in both vt-fade-out;
+}
+::view-transition-new(.page-enter) {
+  animation: 420ms var(--ease-out) 60ms both vt-rise-in;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* The header stays perfectly still during page transitions. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* ---- 4. Reduced motion: switch everything off ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .pulse-ring,
+  .sheen::after {
+    display: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

@@ -12,25 +12,33 @@ const tones: Record<Tone, string> = {
   nexgen: "text-nexgen-600",
 };
 
-/** Small uppercase monospace label shown above headings. */
+/**
+ * Small uppercase monospace label shown above headings.
+ * Use `as="h2"` when the label is itself the section's heading.
+ */
 export function Eyebrow({
   children,
   tone = "neutral",
+  as: Tag = "p",
+  id,
   className,
 }: {
   children: ReactNode;
   tone?: Tone;
+  as?: "p" | "h2" | "span";
+  id?: string;
   className?: string;
 }) {
   return (
-    <p
+    <Tag
+      id={id}
       className={cn(
-        "font-mono text-[11px] leading-none tracking-[0.16em] uppercase sm:text-xs",
+        "font-mono text-[11px] leading-none font-normal tracking-[0.16em] uppercase sm:text-xs",
         tones[tone],
         className,
       )}
     >
       {children}
-    </p>
+    </Tag>
   );
 }

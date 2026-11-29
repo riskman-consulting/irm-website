@@ -7,8 +7,6 @@ import type { ProductKey } from "./products";
 
 export const homeContent = {
   hero: {
-    badgeTag: "New",
-    badgeText: "IRM Engage NexGen.AI is coming June 2027",
     titleLines: ["Compliance software,", "sized to the job."],
     description:
       "Affordable workflow and compliance software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
@@ -17,15 +15,11 @@ export const homeContent = {
   },
 
   chooser: {
-    leftLabel: "Focused workflow",
-    centerLabel: "Choose by complexity",
-    rightLabel: "Enterprise-wide",
     engageCta: { label: "Explore IRM Engage", href: routes.engage },
     riskmanCta: { label: "Explore RiskMan GRC", href: routes.riskman },
   },
 
   whichFits: {
-    eyebrow: "Which one fits",
     title: "Two products. One honest answer.",
     description:
       "Start where your work is today. If it grows more complex, we'll tell you when it's time to move up.",
@@ -69,11 +63,6 @@ export const homeContent = {
     title: "Eight modules. One connected platform.",
     description: "Complete visibility and connected governance for the entire GRC ecosystem.",
     link: { label: "Explore the modules", href: routes.riskman },
-  },
-
-  nexgen: {
-    eyebrow: "Coming June 2027",
-    cta: { label: "Get notified at launch", href: routes.notifyNexgen },
   },
 
   finalCta: {

@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import "@/client/styles/globals.css";
+import { RevealObserver } from "@/client/components/RevealObserver";
 import { Header } from "@/client/layout/Header";
+import { motionBootScript } from "@/client/lib/motion";
 import { siteConfig } from "@/shared/config/site";
 
 // Self-hosted at build time by next/font: no requests to Google from visitors.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
@@ -36,7 +42,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`}>
+    // suppressHydrationWarning: the boot script adds `data-anim` to <html> before React loads.
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Static, first-party script (no user input): enables scroll reveals before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -45,7 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Header />
+        {/* Spacer for the fixed header, so its shrink-on-scroll never shifts the page. */}
+        <div aria-hidden className="h-16 shrink-0 md:h-[72px]" />
         {children}
+        <RevealObserver />
       </body>
     </html>
   );

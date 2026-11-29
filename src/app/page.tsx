@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
+import { PageTransition } from "@/client/components/PageTransition";
 import { JsonLd } from "@/client/components/JsonLd";
 import { Footer } from "@/client/layout/Footer";
 import { EngageFeatures } from "@/client/sections/home/EngageFeatures";
 import { FinalCta } from "@/client/sections/home/FinalCta";
 import { Hero } from "@/client/sections/home/Hero";
-import { NexGenBanner } from "@/client/sections/home/NexGenBanner";
 import { ProductChooser } from "@/client/sections/home/ProductChooser";
 import { RiskManModules } from "@/client/sections/home/RiskManModules";
 import { WhichOneFits } from "@/client/sections/home/WhichOneFits";
@@ -46,18 +46,17 @@ const structuredData = {
 
 export default function HomePage() {
   return (
-    <>
+    <PageTransition>
       <main id="main" className="flex-1">
         <Hero />
         <ProductChooser />
         <WhichOneFits />
         <EngageFeatures />
         <RiskManModules />
-        <NexGenBanner />
         <FinalCta />
       </main>
       <Footer variant="full" />
       <JsonLd data={structuredData} />
-    </>
+    </PageTransition>
   );
 }

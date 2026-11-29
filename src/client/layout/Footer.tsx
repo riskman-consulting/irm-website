@@ -34,10 +34,7 @@ function FullFooter() {
     },
     {
       title: "Get in touch",
-      links: [
-        { label: "Book a demo", href: routes.contact },
-        { label: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-      ],
+      links: [{ label: "Book a demo", href: routes.contact }],
     },
   ];
 
@@ -75,20 +72,9 @@ function FullFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-line pt-6 text-[13px] text-muted">
           <p>
             © <CurrentYear /> {siteConfig.name} All rights reserved.
-          </p>
-          <p>
-            <Link href={routes.privacy} className={linkClass}>
-              Privacy
-            </Link>
-            <span aria-hidden className="mx-1.5">
-              ·
-            </span>
-            <Link href={routes.terms} className={linkClass}>
-              Terms
-            </Link>
           </p>
         </div>
       </Container>

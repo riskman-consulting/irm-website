@@ -52,6 +52,10 @@ cp .env.example .env.local
 pnpm dev                  # http://localhost:3000
 ```
 
+`.env.example` sets `CONTACT_DELIVERY=dry-run`, so the demo request form works locally without any accounts (requests are validated but not sent).
+
+> **Production builds refuse to start without the demo-form settings.** `pnpm start` defaults to `CONTACT_DELIVERY=email` and exits, listing the missing variables, unless they are set. For a local production check, keep `CONTACT_DELIVERY=dry-run` in `.env.local`.
+
 ## Scripts
 
 | Script              | What it does                                            |
@@ -63,6 +67,7 @@ pnpm dev                  # http://localhost:3000
 | `pnpm typecheck`    | TypeScript check                                        |
 | `pnpm format`       | Format all files with Prettier                          |
 | `pnpm check`        | Everything CI runs: lint, typecheck, format, build      |
+| `pnpm test:e2e`     | Browser tests (Playwright). Run `pnpm build` first      |
 | `pnpm secrets:scan` | Scan the full git history for secrets                   |
 | `pnpm audit`        | Check production dependencies for known vulnerabilities |
 
@@ -81,6 +86,21 @@ On every commit the hooks run: **gitleaks** (blocks secrets), **ESLint + Prettie
 - Local values go in `.env.local` (git-ignored).
 - Production and preview values live in the hosting platform's secret store and in GitHub Actions secrets.
 - `NEXT_PUBLIC_*` variables are shipped to the browser. Never put a secret behind that prefix.
+
+### Demo request form (Contact page)
+
+| Variable                         | Purpose                                                        |
+| -------------------------------- | -------------------------------------------------------------- |
+| `CONTACT_DELIVERY`               | `email` (default in production) or `dry-run` (local testing)   |
+| `RESEND_API_KEY`                 | Resend API key                                                 |
+| `CONTACT_FORM_FROM_EMAIL`        | Sender on a domain verified in Resend                          |
+| `CONTACT_FORM_TO_EMAIL`          | Inbox that receives demo requests                              |
+| `TURNSTILE_SECRET_KEY`           | Cloudflare Turnstile secret (server)                           |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (browser, set at **build** time) |
+
+Flow: rate limit (5 per visitor per 10 min) → honeypot → validation (`src/shared/validation`) → Turnstile → email to the team + confirmation to the visitor. Logs carry a reference number only, never personal details.
+
+The rate limiter is in-memory (`src/server/lib/rate-limit.ts`): fine for one server; on serverless or multi-instance hosting, switch it to a shared store such as Upstash Redis.
 
 ## Security
 

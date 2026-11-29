@@ -1,41 +1,37 @@
-import Link from "next/link";
-
 import { ButtonLink } from "@/client/components/Button";
 import { Container } from "@/client/components/Container";
+import { delay } from "@/client/lib/motion";
 import { homeContent } from "@/content/home";
 
+/** Load sequence: heading lines rise one by one → paragraph fades in → buttons appear. */
 export function Hero() {
   const { hero } = homeContent;
 
   return (
     <section aria-labelledby="hero-title" className="pt-16 pb-16 sm:pt-24 md:pt-28 md:pb-20">
       <Container className="flex flex-col items-center text-center">
-        <Link
-          href="#nexgen"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1 pr-3.5 pl-1 text-[13px] text-body transition-colors hover:border-line-strong hover:text-ink"
-        >
-          <span className="rounded-full bg-nexgen-100 px-2 py-0.5 text-xs font-semibold text-nexgen-600">
-            {hero.badgeTag}
-          </span>
-          {hero.badgeText}
-        </Link>
-
         <h1
           id="hero-title"
-          className="mt-8 text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance text-ink sm:text-6xl lg:text-[4.25rem]"
+          className="text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance text-ink sm:text-6xl lg:text-[4.25rem]"
         >
-          {hero.titleLines.map((line) => (
-            <span key={line} className="sm:block">
+          {hero.titleLines.map((line, index) => (
+            <span key={line} className="anim-rise block" style={delay(index * 110)}>
               {line}{" "}
             </span>
           ))}
         </h1>
 
-        <p className="mt-6 max-w-[650px] text-lg leading-relaxed text-pretty text-body sm:text-[19px]">
+        <p
+          className="anim-fade mt-6 max-w-[650px] text-lg leading-relaxed text-pretty text-body sm:text-[19px]"
+          style={delay(260)}
+        >
           {hero.description}
         </p>
 
-        <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <div
+          className="anim-rise mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          style={delay(400)}
+        >
           <ButtonLink href={hero.primaryCta.href} withArrow>
             {hero.primaryCta.label}
           </ButtonLink>
