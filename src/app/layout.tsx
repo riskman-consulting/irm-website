@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import "@/client/styles/globals.css";
 import { RevealObserver } from "@/client/components/RevealObserver";
@@ -11,11 +11,6 @@ import { siteConfig } from "@/shared/config/site";
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta-sans",
-  display: "swap",
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -43,11 +38,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the boot script adds `data-anim` to <html> before React loads.
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${plusJakartaSans.variable} h-full`} suppressHydrationWarning>
       <head>
         {/* Static, first-party script (no user input): enables scroll reveals before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />

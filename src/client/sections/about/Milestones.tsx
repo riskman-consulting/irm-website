@@ -69,7 +69,7 @@ export function Milestones() {
                   )}
                 </span>
                 <div data-reveal="up" style={delay(reach + 120)}>
-                  <p className={cn("font-mono text-xs", labelTone[item.tone])}>{item.label}</p>
+                  <p className={cn("font-label text-xs", labelTone[item.tone])}>{item.label}</p>
                   <h3 className="mt-2 text-lg font-semibold tracking-[-0.005em] text-ink">
                     {item.title}
                   </h3>

@@ -75,13 +75,13 @@ export function CompareTable() {
               <dt className="text-base font-semibold text-ink">{row.label}</dt>
               <dd className="mt-3 space-y-3 text-[15px]">
                 <p>
-                  <span className="mb-1 block font-mono text-[11px] tracking-[0.14em] text-engage-600 uppercase">
+                  <span className="mb-1 block font-label text-[11px] tracking-[0.14em] text-engage-600 uppercase">
                     {engage.name}
                   </span>
                   <span className="text-body">{row.engage}</span>
                 </p>
                 <p>
-                  <span className="mb-1 block font-mono text-[11px] tracking-[0.14em] text-riskman-600 uppercase">
+                  <span className="mb-1 block font-label text-[11px] tracking-[0.14em] text-riskman-600 uppercase">
                     {riskman.name}
                   </span>
                   <span className="text-body">{row.riskman}</span>
