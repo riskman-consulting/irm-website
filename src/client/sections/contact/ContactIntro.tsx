@@ -36,7 +36,7 @@ export function ContactIntro() {
           <li key={step.title} className="anim-rise flex gap-4" style={delay(320 + index * 130)}>
             <span
               aria-hidden
-              className="anim-fill-step flex size-7 shrink-0 items-center justify-center rounded-full border border-engage-500 bg-engage-50 font-mono text-xs text-engage-700"
+              className="anim-fill-step flex size-7 shrink-0 items-center justify-center rounded-full border border-engage-500 bg-engage-50 font-label text-xs text-engage-700"
             >
               {index + 1}
             </span>

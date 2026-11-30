@@ -9,7 +9,11 @@
   /* Fonts (loaded and self-hosted via next/font in src/app/layout.tsx) */
   --font-sans:
     var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Small uppercase labels and step numbers (eyebrows, "01", "RISK HEATMAP"). */
+  --font-label: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Hero with floating chips switches to its large-screen layout here (HeroOrbit.tsx). */
+  --breakpoint-hero: 72rem;
 
   /* Brand navy: headings, primary buttons, dark panels */
   --color-ink: #0e1a33;
@@ -34,6 +38,8 @@
   --color-engage-500: #14a38b;
   --color-engage-600: #11806f;
   --color-engage-700: #0e6a5d;
+  /* "IRM" in the IRM Engage logo */
+  --color-engage-irm: #6a8e6b;
 
   /* RiskMan GRC: gold */
   --color-riskman-50: #fbf6ea;
@@ -59,9 +65,6 @@
 
   /* Logo accent */
   --color-brand-yellow: #f2b705;
-
-  /* Engage icon tile */
-  --color-engage-tile: #2c3756;
 }
 
 @layer base {
@@ -263,6 +266,176 @@ html[data-anim] .sheen[data-shown]::after {
     opacity: 0;
     transform: scale(2.6);
   }
+}
+
+/* ---- Hero with floating chips (HeroOrbit.tsx; Home and Products) ---- */
+
+/*
+ * `--u` = one "design pixel" (the design was measured at ~1800px wide).
+ * Large screens: chip positions, lines, heading and text all scale with it, so
+ * the text never runs into the chips at any width or browser zoom.
+ * 1152px wide ≈ 0.63px · 1280px ≈ 0.70px · 1600px ≈ 0.88px · capped at 0.95px.
+ */
+.hero-orbit {
+  --u: clamp(0.62px, 0.055vw, 0.95px);
+}
+@media (min-width: 72rem) {
+  .hero-orbit[data-chips] .hero-title {
+    font-size: calc(78 * var(--u));
+  }
+  .hero-orbit[data-chips] .hero-text {
+    max-width: calc(610 * var(--u));
+    font-size: max(16px, calc(20 * var(--u)));
+  }
+}
+
+/* Soft green glow (left), cream glow (right), faint dot grid; fades into white at the bottom. */
+.hero-backdrop {
+  background:
+    radial-gradient(
+      ellipse 42% 62% at 0% 18%,
+      color-mix(in srgb, var(--color-engage-100) 85%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 40% 58% at 100% 82%,
+      color-mix(in srgb, var(--color-riskman-100) 75%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(circle, rgb(14 26 51 / 0.075) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    linear-gradient(var(--color-surface), #fff);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+/* Thin connector lines that draw from each chip towards the heading. */
+.hero-line {
+  stroke: rgb(14 26 51 / 0.13);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: line-draw 1100ms var(--ease-out) var(--d, 0ms) both;
+}
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Gentle float, each chip at its own pace (set inline by HeroOrbit). */
+.hero-float {
+  animation: float var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ---- Product screenshot stack (ScreenshotStack.tsx; Products page) ----
+ * Every card is the same size and sits in the "front" spot; `data-slot`
+ * moves it with a transform (0 = front, 1 = back-right, 2 = back-left).
+ * Changing slot glides the card to its new spot.
+ */
+.stack {
+  aspect-ratio: 1.72;
+}
+.stack-card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  transform-origin: top left;
+  transition:
+    transform 700ms var(--ease-out),
+    opacity 500ms ease-out,
+    filter 500ms ease-out;
+}
+.stack-card[data-slot="0"] {
+  z-index: 3;
+}
+.stack-card[data-slot="1"] {
+  z-index: 2;
+}
+.stack-card[data-slot="2"] {
+  z-index: 1;
+}
+/* Phones: only the front screenshot; the others fade out behind it. */
+.stack-card:not([data-slot="0"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Back cards are washed out (not see-through), so the front one stays crisp. */
+.stack-face {
+  position: relative;
+}
+.stack-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease-out;
+}
+
+@media (min-width: 40rem) {
+  .stack-card:not([data-slot="0"]) {
+    opacity: 1;
+  }
+  .stack-card:not([data-slot="0"]) .stack-face::after {
+    opacity: 1;
+  }
+
+  /* IRM Engage: diagonal cascade. */
+  .stack[data-layout="cascade"] {
+    aspect-ratio: 779 / 467;
+  }
+  .stack[data-layout="cascade"] .stack-card {
+    left: 13.4%;
+    top: 12.8%;
+    width: 78.6%;
+  }
+  .stack[data-layout="cascade"] .stack-card[data-slot="1"] {
+    transform: translate(26.3%, 33.5%) scale(0.84);
+  }
+  .stack[data-layout="cascade"] .stack-card[data-slot="2"] {
+    transform: translate(-17%, -17.5%) scale(0.84);
+  }
+
+  /* RiskMan GRC: level fan; the new front card lifts forward. */
+  .stack[data-layout="fan"] {
+    aspect-ratio: 782 / 358;
+  }
+  .stack[data-layout="fan"] .stack-card {
+    left: 11.4%;
+    top: 0;
+    width: 80%;
+  }
+  .stack[data-layout="fan"] .stack-card[data-slot="1"] {
+    transform: translate(32.6%, 12.8%) scale(0.78);
+  }
+  .stack[data-layout="fan"] .stack-card[data-slot="2"] {
+    transform: translate(-14.2%, 12.8%) scale(0.78);
+  }
+  /* Uses `translate` (not `transform`), so the lift arcs on top of the glide. */
+  .stack[data-layout="fan"] .stack-card[data-slot="0"] {
+    animation: stack-lift 700ms var(--ease-out);
+  }
+}
+@keyframes stack-lift {
+  45% {
+    translate: 0 -7%;
+  }
+}
+
+/* On reveal, the back cards fan out from behind the front one. */
+html[data-anim] .stack:not([data-shown]) .stack-card[data-slot] {
+  transform: translateY(5%) scale(0.97);
 }
 
 /* ---- 3. Page-to-page transitions (React <ViewTransition>, see PageTransition.tsx) ---- */

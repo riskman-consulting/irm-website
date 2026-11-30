@@ -34,21 +34,14 @@ const tagTones: Record<TagTone, string> = {
   neutral: "border border-line-strong bg-white text-ink hover:border-ink",
 };
 
-const tagSizes = {
-  md: "px-3.5 py-1.5 text-sm",
-  lg: "h-11 px-5 text-[15px]",
-};
-
 /** Tinted pill link, e.g. a product tag that jumps to the product's section. */
 export function ProductTag({
   product,
   href,
-  size = "md",
   children,
 }: {
   product: TagTone;
   href: string;
-  size?: keyof typeof tagSizes;
   children: ReactNode;
 }) {
   return (
@@ -57,7 +50,7 @@ export function ProductTag({
       className={cn(
         "inline-flex items-center rounded-full font-medium whitespace-nowrap",
         "transition-[color,background-color,border-color,transform] duration-200 ease-out hover:-translate-y-px active:scale-[0.97]",
-        tagSizes[size],
+        "px-3.5 py-1.5 text-sm",
         tagTones[product],
       )}
     >

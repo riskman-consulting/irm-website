@@ -50,7 +50,7 @@ export function RiskManModules() {
                   <span className="block text-[17px] font-semibold tracking-[-0.005em] text-white">
                     {module.title}
                   </span>
-                  <span className="mt-1.5 block font-mono text-[11px] tracking-[0.14em] text-navy-400 uppercase">
+                  <span className="mt-1.5 block font-label text-[11px] tracking-[0.14em] text-navy-400 uppercase">
                     {module.label}
                   </span>
                 </Link>

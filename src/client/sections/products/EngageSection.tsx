@@ -3,50 +3,68 @@ import { Container } from "@/client/components/Container";
 import { CheckIcon } from "@/client/components/icons";
 import { EngageLogo } from "@/client/components/logos";
 import { StatusPill } from "@/client/components/Pill";
+import { ScreenshotStack, type Screenshot } from "@/client/components/ScreenshotStack";
+import { StatRow } from "@/client/components/StatRow";
 import { delay, stagger } from "@/client/lib/motion";
 import { productsPageContent } from "@/content/products-page";
 import { engage } from "@/content/products";
 
-const sectionHeading =
-  "text-[2rem] leading-[1.08] font-extrabold tracking-[-0.025em] text-ink sm:text-[2.6rem]";
+import { productSectionHeading } from "./styles";
+
+import clientManagement from "@/client/assets/screens/engage-client-management.png";
+import dashboard from "@/client/assets/screens/engage-dashboard.png";
+import workCompletion from "@/client/assets/screens/engage-work-completion.png";
+
+const screenshots: Screenshot[] = [
+  { src: dashboard, alt: "IRM Engage senior staff dashboard" },
+  { src: clientManagement, alt: "IRM Engage client management list" },
+  { src: workCompletion, alt: "IRM Engage work completion and sign-off tracking" },
+];
 
 const planCard =
   "flex w-full flex-col rounded-[20px] border bg-white p-6 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_-16px_rgb(14_26_51/0.22)] sm:p-8";
 
 /**
- * Logo + heading fade up; plan cards slide up one after another; the ✓ ticks
- * draw themselves; in "What's inside" each item's top line draws left→right.
+ * Intro (logo, heading, stats, button) beside a stack of product screenshots;
+ * plan cards slide up one after another and their ✓ ticks draw themselves;
+ * in "What's inside" each item's top line draws left→right.
  */
 export function EngageSection() {
   const { engageSection } = productsPageContent;
   const { simple, nexgen } = engage.plans;
 
   return (
-    <section id="engage" aria-labelledby="engage-title" className="bg-engage-50">
+    <section id="engage" aria-labelledby="engage-title">
       <Container className="py-16 md:py-24">
-        {/* Heading row */}
-        <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-12">
-          <div data-reveal="up">
-            <EngageLogo size="lg" />
-            <h2 id="engage-title" className={`mt-6 ${sectionHeading}`}>
-              {engageSection.titleLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </h2>
+        {/* Intro + screenshots */}
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10">
+          <div>
+            <div data-reveal="up">
+              <EngageLogo size="lg" />
+              <h2 id="engage-title" className={`mt-6 ${productSectionHeading}`}>
+                {engageSection.titleLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}{" "}
+                  </span>
+                ))}
+              </h2>
+            </div>
+            <StatRow stats={engageSection.stats} tone="engage" className="mt-8" />
+            <div data-reveal="up" style={delay(450)} className="mt-9">
+              <ButtonLink href={engageSection.cta.href}>{engageSection.cta.label}</ButtonLink>
+            </div>
           </div>
-          <p
-            data-reveal="up"
-            style={delay(150)}
-            className="max-w-[420px] text-[17px] leading-relaxed text-body lg:pb-1"
-          >
-            {engageSection.description}
-          </p>
+
+          <ScreenshotStack
+            slides={screenshots}
+            label={engageSection.screenshotsLabel}
+            tone="engage"
+            layout="cascade"
+          />
         </div>
 
         {/* Plans (reveal on wrappers; hover lift on the cards) */}
-        <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2">
+        <div className="mt-16 grid gap-4 md:mt-20 md:grid-cols-2">
           <div data-reveal="up" className="flex">
             <article className={`${planCard} border-engage-200 hover:border-engage-500/50`}>
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -107,7 +125,7 @@ export function EngageSection() {
           <h3 data-reveal="up" className="text-2xl font-bold tracking-[-0.02em] text-ink">
             {engageSection.whatsInsideTitle}
           </h3>
-          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
             {engage.features.map((feature, index) => (
               <li key={feature.title} className="relative pt-5 pb-7">
                 <span

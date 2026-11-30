@@ -13,7 +13,7 @@ const tones: Record<Tone, string> = {
 };
 
 /**
- * Small uppercase monospace label shown above headings.
+ * Small uppercase label (Helvetica) shown above headings.
  * Use `as="h2"` when the label is itself the section's heading.
  */
 export function Eyebrow({
@@ -33,7 +33,7 @@ export function Eyebrow({
     <Tag
       id={id}
       className={cn(
-        "font-mono text-[11px] leading-none font-normal tracking-[0.16em] uppercase sm:text-xs",
+        "font-label text-[11px] leading-none font-normal tracking-[0.16em] uppercase sm:text-xs",
         tones[tone],
         className,
       )}

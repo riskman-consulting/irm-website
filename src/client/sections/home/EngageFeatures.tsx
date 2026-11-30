@@ -50,7 +50,7 @@ export function EngageFeatures() {
               <div data-reveal="up" style={stagger(index, 70, 150)}>
                 <span
                   className={cn(
-                    "font-mono text-xs",
+                    "font-label text-xs",
                     feature.ai ? "text-nexgen-600" : "text-engage-600",
                   )}
                 >

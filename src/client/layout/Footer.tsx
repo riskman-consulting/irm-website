@@ -44,7 +44,7 @@ function FullFooter() {
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="max-w-[300px]">
             <Link href={routes.home} aria-label={`${siteConfig.name}: home`}>
-              <IrmWordmark withInc />
+              <IrmWordmark suffix=", Inc." />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Affordable workflow and compliance software for accounting firms and corporate teams.
@@ -87,7 +87,7 @@ function CompactFooter() {
     <footer className="bg-surface">
       <Container className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
         <Link href={routes.home} aria-label={`${siteConfig.name}: home`}>
-          <IrmWordmark withInc />
+          <IrmWordmark suffix=", Inc." />
         </Link>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">

@@ -7,7 +7,7 @@ import type { ProductKey } from "./products";
 
 export const homeContent = {
   hero: {
-    titleLines: ["Compliance software,", "sized to the job."],
+    titleLines: ["Compliance", "software,", "sized to the job."],
     description:
       "Affordable workflow and compliance software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
     primaryCta: { label: "Book a demo", href: routes.contact },

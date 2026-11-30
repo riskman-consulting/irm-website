@@ -105,7 +105,7 @@ export const engage = {
     nexgen: {
       name: "Engage NexGen.AI",
       status: "Coming June 2027",
-      description: "The next generation of IRM Engage, arriving June 2027.",
+      description: "The next generation of IRM Engage with integrated AI, arriving June 2027.",
       cta: { label: "Get notified at launch", href: routes.notifyNexgen },
     },
   },
@@ -119,7 +119,6 @@ export const riskman = {
   headline: "Risks, internal controls and obligations in one place.",
   summary: "Eight connected modules for governance, risk and compliance at enterprise scale.",
   highlights: ["ERM", "Global SOX", "Internal Audit", "Control Testing", "GIAS"],
-  builtFor: ["Multinational companies", "SOX issuers", "CPA firms performing integrated audits"],
   modules: [
     {
       title: "ERM",
@@ -197,5 +196,28 @@ export const comparison: { label: string; engage: string; riskman: string }[] = 
     engage: `AI Internal Review · NexGen.AI in ${nexgen.launch}`,
     riskman: "AI Capability module",
   },
-  { label: "Pricing", engage: "Talk to us", riskman: "Custom — talk to us" },
 ];
+
+/**
+ * Floating feature chips in the Home and Products heroes: four Engage
+ * features on the left, four RiskMan modules on the right.
+ */
+export type HeroChipIcon =
+  "sparkle" | "folder" | "upload" | "lock" | "shield" | "bank" | "clipboard" | "shieldCheck";
+
+export type HeroChip = { label: string; product: ProductKey; icon: HeroChipIcon };
+
+export const heroChips: { engage: HeroChip[]; riskman: HeroChip[] } = {
+  engage: [
+    { label: "AI Internal Review", product: "engage", icon: "sparkle" },
+    { label: "Engagement Profile", product: "engage", icon: "folder" },
+    { label: "Client Upload Site", product: "engage", icon: "upload" },
+    { label: "Lockdown", product: "engage", icon: "lock" },
+  ],
+  riskman: [
+    { label: "Enterprise Risk", product: "riskman", icon: "shield" },
+    { label: "Global SOX", product: "riskman", icon: "bank" },
+    { label: "Internal Audit", product: "riskman", icon: "clipboard" },
+    { label: "Control Testing", product: "riskman", icon: "shieldCheck" },
+  ],
+};
