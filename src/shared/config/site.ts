@@ -27,19 +27,16 @@ export const mainNav = [
 export const siteConfig = {
   name: "IRM Innovations, Inc.",
   shortName: "IRM Innovations",
-  tagline: "Compliance software, sized to the job.",
+  tagline: "Controls software, sized to the job.",
   description:
-    "Affordable workflow and compliance software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
+    "Affordable workflow and controls software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Cloudflare Turnstile public site key. Empty = no spam-check widget (local dev). */
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
   /** Year baked into the static HTML; browsers then show the live year. */
   copyrightYear: 2026,
 
-  // TODO(content): replace placeholders with real contact details (requested from the functional team).
   contact: {
-    supportEmail: "support@yourdomain.com",
-    phone: "+1 (000) 000-0000",
-    address: { street: "[Street address]", cityStateZip: "[City, State ZIP]" },
+    supportEmail: "info@integritatcpa.com",
   },
 } as const;

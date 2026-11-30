@@ -126,7 +126,7 @@ export function EngageSection() {
             {engageSection.whatsInsideTitle}
           </h3>
           <ul className="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-            {engage.features.map((feature, index) => (
+            {engage.whatsInside.map((feature, index) => (
               <li key={feature.title} className="relative pt-5 pb-7">
                 <span
                   aria-hidden
