@@ -117,7 +117,7 @@ export const riskman = {
   status: "Enterprise",
   audience: "For multinationals · SOX issuers · Integrated audits",
   headline: "Risks, internal controls and obligations in one place.",
-  summary: "Eight connected modules for governance, risk and compliance at enterprise scale.",
+  summary: "Eight connected modules for governance, risk, and control at enterprise scale.",
   highlights: ["ERM", "Global SOX", "Internal Audit", "Control Testing", "GIAS"],
   modules: [
     {

@@ -7,16 +7,113 @@ import type { ProductKey } from "./products";
 
 export const homeContent = {
   hero: {
-    titleLines: ["Compliance", "software,", "sized to the job."],
+    titleLines: ["Risk Management,", "without the chaos."],
     description:
-      "Affordable workflow and compliance software for accounting firms and corporate teams — from a growing CPA practice to a multinational SOX issuer.",
-    primaryCta: { label: "Book a demo", href: routes.contact },
-    secondaryCta: { label: "Compare products", href: routes.compare },
+      "Affordable workflow and compliance software for accounting firms and corporate teams",
+    primaryCta: { label: "Book a Demo", href: routes.contact },
+    secondaryCta: { label: "How it works", href: "#overview" },
   },
 
-  chooser: {
-    engageCta: { label: "Explore IRM Engage", href: routes.engage },
-    riskmanCta: { label: "Explore RiskMan GRC", href: routes.riskman },
+  overview: {
+    titleLines: ["Order for every engagement.", "Clarity for every risk."],
+    description:
+      "Affordable workflow and compliance software, sized to the work — not the other way round.",
+    offer: {
+      eyebrow: "What we offer",
+      title: "Two platforms, one standard of control.",
+      products: [
+        {
+          product: "engage",
+          name: "IRM Engage",
+          description: "Engagement workflow for CPA firms",
+          href: routes.engage,
+        },
+        {
+          product: "riskman",
+          name: "RiskMan GRC",
+          description: "Governance, risk & control at scale",
+          href: routes.riskman,
+        },
+      ] satisfies { product: ProductKey; name: string; description: string; href: string }[],
+    },
+    serve: {
+      eyebrow: "Who we serve",
+      title: "From a growing CPA practice to a multinational SOX issuer.",
+      stops: ["CPA firms", "SOX issuers", "Multinationals"],
+    },
+    work: {
+      eyebrow: "How we work",
+      title: "Start where your work is today.",
+      description: "We'll tell you when it's time to move up.",
+      steps: ["Start", "Grow", "Move up"],
+    },
+  },
+
+  controlCycle: {
+    titleLine1: "Good controls don't happen",
+    titleLine2Prefix: "by chance. ",
+    titleLine2Accent: "They're designed.",
+    description:
+      "One continuous cycle for engagements, risks and controls — from first setup to a stronger next year.",
+    steps: [
+      {
+        step: "Step 01",
+        tone: "engage",
+        icon: "build",
+        title: "Build.",
+        description:
+          "Set up clients, engagements, risks and controls on one structured foundation.",
+        tags: ["Client intake", "Risk & control library", "Policy & SOP"],
+      },
+      {
+        step: "Step 02",
+        tone: "engage",
+        icon: "monitor",
+        title: "Monitor.",
+        description: "Track testing, sign-offs, tasks and deadlines as the work happens.",
+        tags: ["Control testing", "My Tasks", "Deadline tracking"],
+      },
+      {
+        step: "Step 03",
+        tone: "riskman",
+        icon: "strengthen",
+        title: "Strengthen.",
+        description: "Close findings, lock the record and sharpen every cycle with AI review.",
+        tags: ["Remediation", "Lockdown", "AI review"],
+      },
+    ] as const,
+  },
+
+  whyUs: {
+    titleLines: ["Built for the work.", "Not the overhead."],
+    description:
+      "Software shaped by real audit, tax and GRC teams — without six-figure rollouts or shelfware.",
+    reasons: [
+      {
+        number: "01",
+        title: "Sized to your team",
+        description:
+          "Start with engagement workflow in Engage or deploy full enterprise GRC in RiskMan — without paying for modules you don't use.",
+      },
+      {
+        number: "02",
+        title: "Transparent pricing",
+        description:
+          "Predictable plans with no surprise seat tiers, mandatory consultants or multi-month implementation fees.",
+      },
+      {
+        number: "03",
+        title: "Auditor-grade rigor",
+        description:
+          "Immutable sign-offs, workpaper lockdown, GIAS-aligned audit trails and automated retention built in from day one.",
+      },
+      {
+        number: "04",
+        title: "Room to grow",
+        description:
+          "Begin where your practice is today and step up to multi-entity SOX and global risk management when the work demands it.",
+      },
+    ],
   },
 
   whichFits: {
@@ -41,14 +138,54 @@ export const homeContent = {
         description:
           "Engagement workflow plus the control testing and SOX scoping integrated audits require.",
         tags: [
-          { product: "engage", label: "Engage" },
-          { product: "riskman", label: "RiskMan" },
+          { product: "engage", label: "IRM Engage" },
+          { product: "riskman", label: "RiskMan GRC" },
         ],
       },
     ] satisfies {
       title: string;
       description: string;
       tags: { product: ProductKey; label: string }[];
+    }[],
+  },
+
+  platforms: {
+    titlePrefix: "Introducing ",
+    titleLines: ["two platforms,", "built for different jobs."],
+    items: [
+      {
+        product: "engage",
+        eyebrow: "FOR CPA FIRMS · AUDIT, TAX & ADVISORY",
+        title: "Every engagement, from client intake to deadline tracking.",
+        description:
+          "One affordable platform that keeps clients, documents, sign-offs and retention under control.",
+        highlights: [
+          "Client management & upload site",
+          "Signing privileges & lockdown",
+          "AI internal review",
+        ],
+        cta: { label: "Explore", href: routes.engage },
+      },
+      {
+        product: "riskman",
+        eyebrow: "FOR MULTINATIONALS · SOX ISSUERS · INTEGRATED AUDITS",
+        title: "Risks, internal controls and obligations in one place.",
+        description:
+          "Eight connected modules for governance, risk and control at enterprise scale.",
+        highlights: [
+          "ERM, Global SOX & Control Testing",
+          "Internal Audit aligned to GIAS",
+          "Remediation tracking & AI",
+        ],
+        cta: { label: "Explore", href: routes.riskman },
+      },
+    ] satisfies {
+      product: ProductKey;
+      eyebrow: string;
+      title: string;
+      description: string;
+      highlights: readonly string[];
+      cta: { label: string; href: string };
     }[],
   },
 

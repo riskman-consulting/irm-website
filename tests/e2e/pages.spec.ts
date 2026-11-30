@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/", heading: /Compliance software/ },
+  { path: "/", heading: /Risk Management, without the chaos\./ },
   { path: "/products", heading: /Two platforms, built for/ },
   { path: "/about", heading: /Serious compliance/ },
   { path: "/contact", heading: /Book a demo\./ },

@@ -37,7 +37,7 @@ export function CenteredCta({
           id={id}
           data-reveal="up"
           className={cn(
-            "text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] text-balance text-ink sm:text-5xl lg:text-[3.5rem]",
+            "text-[2.1rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance text-ink sm:text-5xl lg:text-[3.25rem]",
             titleClassName,
           )}
         >

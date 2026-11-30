@@ -174,7 +174,7 @@ export function ScreenshotStack({
 }
 
 /** Window chrome around a screenshot (three dots), so the image itself stays clean. */
-function BrowserFrame({ children }: { children: ReactNode }) {
+export function BrowserFrame({ children }: { children: ReactNode }) {
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-white shadow-[0_28px_60px_-28px_rgb(14_26_51/0.38)]">
       <div className="flex h-7 items-center gap-1.5 border-b border-line bg-surface px-3">

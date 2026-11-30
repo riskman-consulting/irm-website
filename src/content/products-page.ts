@@ -15,13 +15,13 @@ export const productsPageContent = {
   meta: {
     title: "Products",
     description:
-      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk and compliance for large, complex organisations. Compare them side by side.",
+      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk, and control for large, complex organisations. Compare them side by side.",
   },
 
   hero: {
     titleLines: ["Two platforms, built", "for different jobs."],
     description:
-      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk and compliance for large, complex organisations.",
+      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk, and control for large, complex organisations.",
   },
 
   engageSection: {
