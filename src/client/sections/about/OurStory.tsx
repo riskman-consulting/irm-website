@@ -27,21 +27,24 @@ function Segment({ segment }: { segment: TextSegment }) {
   );
 }
 
-/** The paragraph fades up as it scrolls in. */
+/** Heading on the left; the story paragraph sits in the right-hand column. */
 export function OurStory() {
   const { story } = aboutContent;
   const paragraphs: readonly (readonly TextSegment[])[] = story.paragraphs;
 
   return (
     <section aria-labelledby="story-title" className="bg-surface">
-      <Container className="grid gap-6 py-16 md:py-24 lg:grid-cols-[38%_1fr] lg:gap-0">
-        {/* Heading kept for screen readers only; the story stays in the right-hand column. */}
-        <h2 id="story-title" className="sr-only">
+      <Container className="grid gap-8 py-16 md:py-24 lg:grid-cols-[38%_1fr] lg:items-start lg:gap-12">
+        <h2
+          id="story-title"
+          data-reveal="up"
+          className="text-4xl leading-[1.04] font-extrabold tracking-[-0.025em] text-ink sm:text-5xl"
+        >
           {story.title}
         </h2>
         <div
           data-reveal="up"
-          className="max-w-[760px] space-y-5 text-lg leading-[1.7] text-body sm:text-[19px] lg:col-start-2"
+          className="max-w-[760px] space-y-5 text-lg leading-[1.7] text-body sm:text-[19px]"
         >
           {paragraphs.map((paragraph, index) => (
             <p key={index}>

@@ -23,13 +23,13 @@ export const aboutContent = {
   meta: {
     title: "About",
     description:
-      "IRM Innovations builds affordable workflow and compliance software for accounting firms and corporate teams, sized to the work.",
+      "IRM Innovations builds affordable workflow and controls software for accounting firms and corporate teams, sized to the work.",
   },
 
   hero: {
-    titleLines: ["Serious compliance", "software shouldn't need", "an enterprise budget."],
+    titleLines: ["Serious controls", "software shouldn't need", "an enterprise budget."],
     description:
-      "We build affordable workflow and compliance software for accounting firms and corporate teams — and we size it to the work, not the other way round.",
+      "We build affordable workflow and controls software for accounting firms and corporate teams — and we size it to the work, not the other way round.",
   },
 
   story: {

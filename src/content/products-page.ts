@@ -15,13 +15,15 @@ export const productsPageContent = {
   meta: {
     title: "Products",
     description:
-      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk and compliance for large, complex organisations. Compare them side by side.",
+      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk and controls for large, complex organisations. Compare them side by side.",
   },
 
   hero: {
-    titleLines: ["Two platforms, built", "for different jobs."],
-    description:
-      "IRM Engage runs the day-to-day work of a CPA firm. RiskMan GRC handles governance, risk and compliance for large, complex organisations.",
+    titleLines: ["Two platforms.", "Built around your work."],
+    description: [
+      "Bring client management, engagement workflows, document reviews and controls processes together with IRM Engage. Connect enterprise risk, internal controls, audit and controls with RiskMan GRC.",
+      "Find the platform that fits the way your firm or organization works.",
+    ],
   },
 
   engageSection: {
@@ -37,10 +39,12 @@ export const productsPageContent = {
   },
 
   riskmanSection: {
-    titleLines: ["Governance, Risk &", "Control for large", "companies."],
+    titleLines: [
+      "Manage enterprise risks, internal controls, audits and remediation across entities and teams.",
+    ],
     stats: [
       { value: String(riskman.modules.length), label: "connected modules" },
-      { value: "1", label: "platform for audit, risk and compliance" },
+      { value: "1", label: "platform for audit, risk and controls" },
       { value: "0", label: "spreadsheets to reconcile" },
     ] satisfies Stat[],
     cta: { label: "Book a demo", href: routes.contactRiskman },
@@ -48,7 +52,7 @@ export const productsPageContent = {
   },
 
   compare: {
-    title: "Side by side.",
+    title: "Compare IRM Engage and RiskMan GRC",
   },
 
   helpBanner: {
