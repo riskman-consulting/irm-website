@@ -1,6 +1,6 @@
 /**
  * Contact page copy and data.
- * Contact details (phone, address, support email) live in src/shared/config/site.ts.
+ * The support email lives in src/shared/config/site.ts.
  */
 
 export const contactContent = {
@@ -20,7 +20,7 @@ export const contactContent = {
       { title: "A short call about your work", detail: "so we show you the right product." },
       { title: "A live, tailored demo", detail: "with time for your questions." },
     ],
-    labels: { phone: "Phone", office: "Office", support: "Support" },
+    labels: { support: "Support" },
   },
 
   form: {
