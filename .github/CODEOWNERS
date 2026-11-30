@@ -1,0 +1,16 @@
+# Code owners must approve changes to the paths below.
+# Enforced by GitHub only on the Team plan or higher (branch ruleset: "Require review from Code Owners").
+# TODO: replace / extend with the confirmed reviewer(s) or a team such as @riskman-consulting/web-dev.
+
+*                     @Lalit145
+
+# Security-sensitive files
+/next.config.ts       @Lalit145
+/.github/             @Lalit145
+/.husky/              @Lalit145
+/package.json         @Lalit145
+/pnpm-lock.yaml       @Lalit145
+/pnpm-workspace.yaml  @Lalit145
+/SECURITY.md          @Lalit145
+/src/server/          @Lalit145
+/eslint.config.mjs    @Lalit145

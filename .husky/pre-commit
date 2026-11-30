@@ -1,0 +1,11 @@
+# 1) Block secrets before they ever reach git history.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "ERROR: gitleaks is not installed, so the secret scan cannot run."
+  echo "Install it:  Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks"
+  echo "Then open a new terminal and retry the commit."
+  exit 1
+fi
+gitleaks git --pre-commit --staged --redact --no-banner || exit 1
+
+# 2) Lint and format only the staged files.
+pnpm exec lint-staged
