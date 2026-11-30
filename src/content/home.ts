@@ -43,9 +43,23 @@ export const homeContent = {
     },
     work: {
       eyebrow: "How we work",
-      title: "Start where your work is today.",
-      description: "We'll tell you when it's time to move up.",
-      steps: ["Start", "Grow", "Move up"],
+      titleLines: ["Choose what fits today.", "Scale when you're ready."],
+      description:
+        "Most firms begin with IRM Engage. When the work gets more complex, we'll help you move to RiskMan GRC.",
+      steps: [
+        {
+          title: "Start with IRM Engage",
+          description: "Manage clients, documents, sign-offs and deadlines in one place.",
+        },
+        {
+          title: "Expand your scope",
+          description: "Add control testing and SOX scoping when you take on integrated audits.",
+        },
+        {
+          title: "Move to RiskMan GRC",
+          description: "Run enterprise risk, internal audit and governance on one platform.",
+        },
+      ],
     },
   },
 
@@ -169,7 +183,7 @@ export const homeContent = {
       {
         product: "riskman",
         eyebrow: "FOR MULTINATIONALS · SOX ISSUERS · INTEGRATED AUDITS",
-        title: "Risks, internal controls and obligations in one place.",
+        title: "Enterprise risk, controls and audit in one place.",
         description:
           "Eight connected modules for governance, risk and control at enterprise scale.",
         highlights: [
