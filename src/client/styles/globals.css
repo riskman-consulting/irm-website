@@ -39,7 +39,7 @@
   --color-engage-600: #11806f;
   --color-engage-700: #0e6a5d;
   /* "IRM" in the IRM Engage logo */
-  --color-engage-irm: #6a8e6b;
+  --color-engage-irm: #698d66;
 
   /* RiskMan GRC: gold */
   --color-riskman-50: #fbf6ea;
@@ -280,8 +280,9 @@ html[data-anim] .sheen[data-shown]::after {
   --u: clamp(0.62px, 0.055vw, 0.95px);
 }
 @media (min-width: 72rem) {
+  /* Sized so the widest line ("Built around your work.") stays inside the line ends. */
   .hero-orbit[data-chips] .hero-title {
-    font-size: calc(78 * var(--u));
+    font-size: calc(66 * var(--u));
   }
   .hero-orbit[data-chips] .hero-text {
     max-width: calc(610 * var(--u));

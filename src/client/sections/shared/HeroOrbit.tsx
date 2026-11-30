@@ -27,7 +27,8 @@ export function HeroOrbit({
 }: {
   titleId: string;
   titleLines: readonly string[];
-  description: string;
+  /** One paragraph, or several (each shown as its own paragraph). */
+  description: string | readonly string[];
   actions?: ReactNode;
   /** Show the floating feature chips (default). Home turns them off. */
   chips?: boolean;
@@ -99,12 +100,18 @@ export function HeroOrbit({
           ))}
         </h1>
 
-        <p
-          className="hero-text anim-fade mt-6 max-w-[580px] text-lg leading-relaxed text-pretty text-body"
-          style={delay(260 + titleLines.length * 40)}
-        >
-          {description}
-        </p>
+        {(typeof description === "string" ? [description] : description).map((text, index) => (
+          <p
+            key={text}
+            className={cn(
+              "hero-text anim-fade max-w-[580px] text-lg leading-relaxed text-pretty text-body",
+              index === 0 ? "mt-6" : "mt-3",
+            )}
+            style={delay(260 + titleLines.length * 40 + index * 80)}
+          >
+            {text}
+          </p>
+        ))}
 
         {actions && (
           <div

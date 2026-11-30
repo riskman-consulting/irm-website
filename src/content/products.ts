@@ -90,6 +90,52 @@ export const engage = {
       description: "Filing and delivery dates, visible to the whole team.",
     },
   ] satisfies Feature[],
+  /** "What's inside" on the Products page (the Home grid uses `features`). */
+  whatsInside: [
+    {
+      title: "Client Onboarding",
+      description: "Standardize onboarding for new clients and engagements.",
+    },
+    {
+      title: "Client Management",
+      description: "Manage client details, contacts, and related engagements in one place.",
+    },
+    {
+      title: "Engagement Profile",
+      description: "Define the scope, assign the team and track key dates and engagement status.",
+    },
+    {
+      title: "Client Uploads",
+      description: "Give clients a secure, dedicated space to upload engagement documents.",
+    },
+    {
+      title: "Sign-off Privileges",
+      description: "Control who can sign off, and on what.",
+    },
+    {
+      title: "AI Internal Review",
+      description: "Support internal reviews with AI-assisted checks before final sign-off.",
+      ai: true,
+    },
+    {
+      title: "Library",
+      description: "Keep firm templates and reference documents organized and accessible.",
+    },
+    {
+      title: "Lockdown",
+      description:
+        "Automatically lock completed engagements in line with applicable controls requirements.",
+    },
+    {
+      title: "Retention",
+      description:
+        "Manage retention periods for archived engagements in line with applicable controls requirements.",
+    },
+    {
+      title: "Deadline Tracking",
+      description: "Track filing and delivery deadlines in one place to keep your team aligned.",
+    },
+  ] satisfies Feature[],
   plans: {
     simple: {
       name: "Engage SIMPLE",
@@ -104,8 +150,9 @@ export const engage = {
     },
     nexgen: {
       name: "Engage NexGen.AI",
-      status: "Coming June 2027",
-      description: "The next generation of IRM Engage with integrated AI, arriving June 2027.",
+      status: "Planned for June 2027",
+      description:
+        "Building on Engage SIMPLE, NexGen.AI will expand AI assistance across engagement workflows, beyond internal review.",
       cta: { label: "Get notified at launch", href: routes.notifyNexgen },
     },
   },
@@ -177,13 +224,13 @@ export const comparison: { label: string; engage: string; riskman: string }[] = 
     riskman: "Multinationals, SOX issuers, CPA firms doing integrated audits",
   },
   {
-    label: "Complexity",
+    label: "Workflow scope",
     engage: "Focused engagement workflow",
     riskman: "Enterprise-wide, multi-entity GRC",
   },
   {
-    label: "Covers",
-    engage: "Client intake to deadline tracking",
+    label: "Core capabilities",
+    engage: "Client onboarding to deadline tracking",
     riskman: "Risks, internal controls and obligations",
   },
   {
@@ -193,7 +240,7 @@ export const comparison: { label: string; engage: string; riskman: string }[] = 
   },
   {
     label: "AI",
-    engage: `AI Internal Review · NexGen.AI in ${nexgen.launch}`,
+    engage: "AI Internal Review",
     riskman: "AI Capability module",
   },
 ];
@@ -211,7 +258,7 @@ export const heroChips: { engage: HeroChip[]; riskman: HeroChip[] } = {
   engage: [
     { label: "AI Internal Review", product: "engage", icon: "sparkle" },
     { label: "Engagement Profile", product: "engage", icon: "folder" },
-    { label: "Client Upload Site", product: "engage", icon: "upload" },
+    { label: "Client Uploads", product: "engage", icon: "upload" },
     { label: "Lockdown", product: "engage", icon: "lock" },
   ],
   riskman: [

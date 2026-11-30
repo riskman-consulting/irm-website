@@ -47,7 +47,7 @@ function FullFooter() {
               <IrmWordmark suffix=", Inc." />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Affordable workflow and compliance software for accounting firms and corporate teams.
+              Affordable workflow and controls software for accounting firms and corporate teams.
             </p>
           </div>
 

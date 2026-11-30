@@ -48,32 +48,7 @@ export function ContactIntro() {
         ))}
       </ol>
 
-      <dl
-        style={delay(750)}
-        className="anim-fade mt-10 grid grid-cols-1 gap-6 border-t border-line pt-8 min-[420px]:grid-cols-2"
-      >
-        <div>
-          <dt>
-            <Eyebrow as="span">{intro.labels.phone}</Eyebrow>
-          </dt>
-          <dd className="mt-2 text-[15px]">
-            <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
-              {contact.phone}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <Eyebrow as="span">{intro.labels.office}</Eyebrow>
-          </dt>
-          <dd className="mt-2 text-[15px] text-ink">
-            <address className="not-italic">
-              {contact.address.street}
-              <br />
-              {contact.address.cityStateZip}
-            </address>
-          </dd>
-        </div>
+      <dl style={delay(750)} className="anim-fade mt-10 border-t border-line pt-8">
         <div>
           <dt>
             <Eyebrow as="span">{intro.labels.support}</Eyebrow>
