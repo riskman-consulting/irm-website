@@ -163,7 +163,6 @@ export const riskman = {
   name: "RiskMan GRC",
   status: "Enterprise",
   audience: "For multinationals · SOX issuers · Integrated audits",
-  headline: "Risks, internal controls and obligations in one place.",
   summary: "Eight connected modules for governance, risk, and control at enterprise scale.",
   highlights: ["ERM", "Global SOX", "Internal Audit", "Control Testing", "GIAS"],
   modules: [
@@ -231,7 +230,7 @@ export const comparison: { label: string; engage: string; riskman: string }[] = 
   {
     label: "Core capabilities",
     engage: "Client onboarding to deadline tracking",
-    riskman: "Risks, internal controls and obligations",
+    riskman: "Enterprise risk, controls and audit",
   },
   {
     label: "Structure",
