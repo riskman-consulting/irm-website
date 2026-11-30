@@ -101,15 +101,12 @@ export function Overview() {
             order={2}
             dot="bg-riskman-400"
             eyebrow={overview.work.eyebrow}
-            title={overview.work.title}
+            title={overview.work.titleLines}
           >
-            <p className="mt-2 text-[14px] leading-snug text-muted">{overview.work.description}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-body">
+              {overview.work.description}
+            </p>
             <Steps steps={overview.work.steps} />
-            <div className="mt-6 rounded-xl border border-line bg-surface px-4 py-3 text-[13px] leading-relaxed text-body">
-              Start with <span className="font-semibold text-ink">IRM Engage</span> today — and
-              transition to <span className="font-semibold text-ink">RiskMan GRC</span> without
-              rebuilding your controls.
-            </div>
           </Column>
         </div>
       </Container>
@@ -133,7 +130,8 @@ function Column({
   order: number;
   dot: string;
   eyebrow: string;
-  title: string;
+  /** One line, or several (each on its own line). */
+  title: string | readonly string[];
   children: ReactNode;
 }) {
   return (
@@ -150,7 +148,13 @@ function Column({
         {eyebrow}
       </p>
       <h3 className="mt-3 max-w-[300px] text-xl leading-[1.25] font-bold tracking-[-0.015em] text-ink">
-        {title}
+        {typeof title === "string"
+          ? title
+          : title.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
       </h3>
       {children}
     </div>
@@ -217,33 +221,35 @@ function AudienceLine({ stops }: { stops: readonly string[] }) {
   );
 }
 
-/** Numbered steps joined by dashed lines; the first one is active. */
-function Steps({ steps }: { steps: readonly string[] }) {
+/** Numbered steps stacked vertically, joined by a dashed line; the first one is active. */
+function Steps({ steps }: { steps: readonly { title: string; description: string }[] }) {
   return (
-    <ol className="mt-6 flex items-start">
+    <ol className="mt-7">
       {steps.map((step, index) => (
-        <li key={step} className={cn("flex items-start", index < steps.length - 1 && "flex-1")}>
-          <span className="flex flex-col items-center gap-2">
-            <span
-              data-reveal="pop"
-              style={delay(500 + index * 120)}
-              className={cn(
-                "grid size-7 place-items-center rounded-full text-xs font-semibold",
-                index === 0
-                  ? "bg-engage-500 text-white ring-4 ring-engage-100"
-                  : "border border-line-strong bg-white text-ink",
-              )}
-            >
-              {index + 1}
-            </span>
-            <span className="text-xs font-medium whitespace-nowrap text-ink">{step}</span>
-          </span>
+        <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
           {index < steps.length - 1 && (
             <span
               aria-hidden
-              className="mx-2 mt-3.5 h-px flex-1 border-t border-dashed border-line-strong"
+              className="absolute top-9 bottom-1.5 left-3.5 border-l border-dashed border-line-strong"
             />
           )}
+          <span
+            aria-hidden
+            data-reveal="pop"
+            style={delay(500 + index * 120)}
+            className={cn(
+              "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
+              index === 0
+                ? "bg-engage-500 text-white ring-4 ring-engage-100"
+                : "border border-line-strong bg-white text-ink",
+            )}
+          >
+            {index + 1}
+          </span>
+          <div className="pt-0.5">
+            <h4 className="text-[16px] leading-snug font-bold text-ink">{step.title}</h4>
+            <p className="mt-1 text-[14px] leading-relaxed text-body">{step.description}</p>
+          </div>
         </li>
       ))}
     </ol>

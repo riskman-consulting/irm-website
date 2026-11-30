@@ -43,7 +43,7 @@ export const aboutContent = {
         },
         { text: "RiskMan GRC", strong: true, href: routes.riskman },
         {
-          text: " brings risks, internal controls and obligations together for multinationals, SOX issuers and firms performing integrated audits.",
+          text: " brings enterprise risk, internal controls and audit together for multinationals, SOX issuers and firms performing integrated audits.",
         },
       ],
     ] satisfies TextSegment[][],
