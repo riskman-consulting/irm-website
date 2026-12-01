@@ -1,7 +1,7 @@
 /**
  * About page copy and data.
  * TODO(content): every value in [square brackets] is a placeholder (requested from the
- * functional team): founding year and city / state, leaders' names, titles, photos, LinkedIn.
+ * functional team): team titles, the remaining photos, LinkedIn.
  */
 import { routes } from "@/shared/config/site";
 
@@ -23,27 +23,27 @@ export const aboutContent = {
   meta: {
     title: "About",
     description:
-      "IRM Innovations builds affordable workflow and controls software for accounting firms and corporate teams, sized to the work.",
+      "IRM Innovations offers affordable workflow and controls software for accounting firms and corporate teams, sized to the work.",
   },
 
   hero: {
     titleLines: ["Serious controls", "software shouldn't need", "an enterprise budget."],
     description:
-      "We build affordable workflow and controls software for accounting firms and corporate teams — and we size it to the work, not the other way round.",
+      "We offer affordable workflow and controls software for accounting firms and corporate teams. Technology that adapts to the business.",
   },
 
   story: {
     title: "Our story",
     paragraphs: [
       [
-        { text: "IRM Innovations builds two products. " },
+        { text: "IRM Innovations offers two products. " },
         { text: "IRM Engage", strong: true, href: routes.engage },
         {
-          text: " gives CPA firms one affordable place to run every engagement, from client intake to deadline tracking. ",
+          text: " gives CPA firms one affordable place to run every engagement, from client onboarding to deadline tracking. ",
         },
         { text: "RiskMan GRC", strong: true, href: routes.riskman },
         {
-          text: " brings enterprise risk, internal controls and audit together for multinationals, SOX issuers and firms performing integrated audits.",
+          text: " brings enterprise risk, internal controls and audit for multinationals, SOX issuers and firms performing integrated audits.",
         },
       ],
     ] satisfies TextSegment[][],
@@ -74,10 +74,10 @@ export const aboutContent = {
     title: "Milestones",
     items: [
       {
-        label: "[YEAR]",
+        label: "2026",
         tone: "past",
         title: "IRM Innovations founded",
-        description: "[City, State]",
+        description: "Boca Raton, Florida",
       },
       {
         label: "Now",
@@ -95,17 +95,17 @@ export const aboutContent = {
   },
 
   leadership: {
-    title: "Leadership",
+    title: "Team",
     people: [
-      { name: "[Name]", title: "[Founder & CEO]" },
-      { name: "[Name]", title: "[Title]" },
-      { name: "[Name]", title: "[Title]" },
-      { name: "[Name]", title: "[Title]" },
+      { name: "Cicely A. Parada Obreque", title: "[Title]", photo: "/team/cicely-parada.webp" },
+      { name: "Arpit Garg", title: "[Title]", photo: "/team/arpit-garg.webp" },
+      { name: "Prasen Pal", title: "[Title]", photo: "/team/prasen-pal.webp" },
+      { name: "Artika Garg", title: "[Title]", photo: "/team/artika-garg.webp" },
     ] satisfies Leader[],
   },
 
   cta: {
-    title: "Let's talk about your engagements.",
+    title: "Let's discuss your business needs.",
     button: { label: "Book a demo", href: routes.contact },
   },
 } as const;
