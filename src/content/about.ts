@@ -1,7 +1,7 @@
 /**
  * About page copy and data.
- * TODO(content): every value in [square brackets] is a placeholder (requested from the
- * functional team): team titles, the remaining photos, LinkedIn.
+ * TODO(content): team titles and LinkedIn links are still to come from the functional
+ * team. A title stays hidden on the page until it is added here.
  */
 import { routes } from "@/shared/config/site";
 
@@ -12,7 +12,8 @@ export type MilestoneTone = "past" | "now" | "future";
 
 export type Leader = {
   name: string;
-  title: string;
+  /** Job title. Leave out until confirmed; the card then shows the name only. */
+  title?: string;
   /** Path under /public, e.g. "/team/jane-doe.jpg". Shows a placeholder when empty. */
   photo?: string;
   /** Full LinkedIn profile URL. The link is shown only when provided. */
@@ -97,10 +98,10 @@ export const aboutContent = {
   leadership: {
     title: "Team",
     people: [
-      { name: "Cicely A. Parada Obreque", title: "[Title]", photo: "/team/cicely-parada.webp" },
-      { name: "Arpit Garg", title: "[Title]", photo: "/team/arpit-garg.webp" },
-      { name: "Prasen Pal", title: "[Title]", photo: "/team/prasen-pal.webp" },
-      { name: "Artika Garg", title: "[Title]", photo: "/team/artika-garg.webp" },
+      { name: "Cicely A. Parada Obreque", photo: "/team/cicely-parada.webp" },
+      { name: "Arpit Garg", photo: "/team/arpit-garg.webp" },
+      { name: "Prasen Pal", photo: "/team/prasen-pal.webp" },
+      { name: "Artika Garg", photo: "/team/artika-garg.webp" },
     ] satisfies Leader[],
   },
 

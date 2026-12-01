@@ -39,10 +39,15 @@ export const homeContent = {
       eyebrow: "Who we serve",
       title: "From a growing CPA practice to a multinational SOX issuer.",
       stops: ["CPA firms", "SOX issuers", "Multinationals"],
+      rows: [
+        { audience: "CPA firms", focus: "Audit, tax & advisory" },
+        { audience: "SOX issuers", focus: "Scoping & control testing" },
+        { audience: "Multinationals", focus: "Multi-entity GRC & GIAS" },
+      ],
     },
     work: {
       eyebrow: "How we work",
-      titleLines: ["Choose what fits today.", "Scale when you're ready."],
+      title: "Choose what fits today. Scale when you're ready.",
       description:
         "Most firms begin with IRM Engage. When the work gets more complex, we'll help you move to RiskMan GRC.",
       steps: [
@@ -59,6 +64,7 @@ export const homeContent = {
           description: "Run enterprise risk, internal audit and governance on one platform.",
         },
       ],
+      note: "Your existing controls come with you, so there's nothing to rebuild.",
     },
   },
 
