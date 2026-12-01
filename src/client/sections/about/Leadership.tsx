@@ -33,7 +33,7 @@ export function Leadership() {
                 {person.photo ? (
                   <Image
                     src={person.photo}
-                    alt={`${person.name}, ${person.title}`}
+                    alt={person.title ? `${person.name}, ${person.title}` : person.name}
                     fill
                     sizes="(min-width: 1264px) 285px, (min-width: 1024px) 23vw, 46vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -43,7 +43,7 @@ export function Leadership() {
                 )}
               </div>
               <p className="mt-4 text-base font-semibold text-ink">{person.name}</p>
-              <p className="mt-0.5 text-sm text-muted">{person.title}</p>
+              {person.title && <p className="mt-0.5 text-sm text-muted">{person.title}</p>}
               {person.linkedin && (
                 <a
                   href={person.linkedin}
