@@ -8,8 +8,7 @@ import type { ProductKey } from "./products";
 export const homeContent = {
   hero: {
     titleLines: ["Risk Management,", "without the chaos."],
-    description:
-      "Affordable workflow and compliance software for accounting firms and corporate teams",
+    description: "Affordable risk management software for accounting firms and corporate teams",
     primaryCta: { label: "Book a Demo", href: routes.contact },
     secondaryCta: { label: "How it works", href: "#overview" },
   },
@@ -17,7 +16,7 @@ export const homeContent = {
   overview: {
     titleLines: ["Order for every engagement.", "Clarity for every risk."],
     description:
-      "Affordable workflow and compliance software, sized to the work — not the other way round.",
+      "Affordable risk management software, sized to the work — not the other way round.",
     offer: {
       eyebrow: "What we offer",
       title: "Two platforms, one standard of control.",
